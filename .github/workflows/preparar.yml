@@ -1,0 +1,20 @@
+name: Preparar repositorio
+on:
+  push:
+    paths: ['contenido.zip']
+permissions:
+  contents: write
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir el contenido
+        run: |
+          unzip -o contenido.zip -d .
+          git rm -q contenido.zip
+          git config user.name "Franco Damico"
+          git config user.email "103607304+francodamico@users.noreply.github.com"
+          git add -A
+          git commit -m "Código fuente del proyecto"
+          git push
